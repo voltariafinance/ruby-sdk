@@ -28,7 +28,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-connections/links",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-connections/links",
           request_options: request_options
         )
         begin
@@ -62,7 +62,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-connections/links",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-connections/links",
           request_options: request_options
         )
         begin
@@ -97,7 +97,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-connections",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-connections",
           request_options: request_options
         )
         begin
@@ -131,7 +131,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-connections/#{URI.encode_uri_component(params[:connection_id].to_s)}/links",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-connections/#{URI.encode_uri_component(params[:connection_id].to_s)}/links",
           request_options: request_options
         )
         begin
@@ -165,7 +165,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-reports",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-reports",
           request_options: request_options
         )
         begin
@@ -198,7 +198,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-reports/#{URI.encode_uri_component(params[:report_id].to_s)}",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-reports/#{URI.encode_uri_component(params[:report_id].to_s)}",
           request_options: request_options
         )
         begin
@@ -233,7 +233,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-insights",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-insights",
           request_options: request_options
         )
         begin
@@ -283,7 +283,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-transactions",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-transactions",
           query: query_params,
           request_options: request_options
         )
@@ -328,7 +328,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-transactions/export",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-transactions/export",
           query: query_params,
           request_options: request_options
         )
@@ -344,7 +344,7 @@ module Voltaria
         raise error_class.new(response.body, code: code)
       end
 
-      # The daily balance readings of the client's accounts.
+      # The client's daily balances, worked out from transactions.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -373,7 +373,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-balance-snapshots",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/bank-balance-snapshots",
           query: query_params,
           request_options: request_options
         )

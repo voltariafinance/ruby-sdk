@@ -46,11 +46,6 @@ module Voltaria
       @documents ||= Voltaria::Documents::Client.new(client: @raw_client)
     end
 
-    # @return [Voltaria::Investors::Client]
-    def investors
-      @investors ||= Voltaria::Investors::Client.new(client: @raw_client)
-    end
-
     # @return [Voltaria::Installments::Client]
     def installments
       @installments ||= Voltaria::Installments::Client.new(client: @raw_client)

@@ -12,6 +12,8 @@ module Voltaria
       REVOKED_BY_USER = "revoked_by_user"
       GONE_AT_PROVIDER = "gone_at_provider"
       INSTITUTION_UNSUPPORTED = "institution_unsupported"
+      NO_LONGER_NEEDED = "no_longer_needed"
+      NOT_FIXED_IN_TIME = "not_fixed_in_time"
     end
   end
 end

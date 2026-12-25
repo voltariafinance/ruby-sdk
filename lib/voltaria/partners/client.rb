@@ -27,7 +27,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/partners/available-funding",
+          path: "partner/v2/partners/available-funding",
           request_options: request_options
         )
         begin
@@ -61,7 +61,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/partners/data",
+          path: "partner/v2/partners/data",
           body: Voltaria::Partners::Types::PartnerDataCreatePayload.new(params).to_h,
           request_options: request_options
         )
@@ -107,7 +107,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/partners/waterfalls",
+          path: "partner/v2/partners/waterfalls",
           query: query_params,
           request_options: request_options
         )

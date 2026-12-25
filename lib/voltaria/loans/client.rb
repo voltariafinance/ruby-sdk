@@ -42,7 +42,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/loans/review-requests",
+          path: "partner/v2/loans/review-requests",
           query: query_params,
           request_options: request_options
         )
@@ -76,7 +76,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/loans/review-requests",
+          path: "partner/v2/loans/review-requests",
           body: Voltaria::Loans::Types::LoanReviewRequestCreatePayload.new(params).to_h,
           request_options: request_options
         )
@@ -111,7 +111,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/loans/review-requests/#{URI.encode_uri_component(params[:request_id].to_s)}",
+          path: "partner/v2/loans/review-requests/#{URI.encode_uri_component(params[:request_id].to_s)}",
           request_options: request_options
         )
         begin
@@ -158,7 +158,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/loans",
+          path: "partner/v2/loans",
           query: query_params,
           request_options: request_options
         )
@@ -192,7 +192,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/loans",
+          path: "partner/v2/loans",
           body: Voltaria::Loans::Types::LoanCreatePayload.new(params).to_h,
           request_options: request_options
         )
@@ -227,7 +227,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/loans/#{URI.encode_uri_component(params[:loan_id].to_s)}",
+          path: "partner/v2/loans/#{URI.encode_uri_component(params[:loan_id].to_s)}",
           request_options: request_options
         )
         begin
@@ -261,7 +261,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "DELETE",
-          path: "v2/loans/#{URI.encode_uri_component(params[:loan_id].to_s)}",
+          path: "partner/v2/loans/#{URI.encode_uri_component(params[:loan_id].to_s)}",
           request_options: request_options
         )
         begin
@@ -299,7 +299,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/loans/#{URI.encode_uri_component(params[:loan_id].to_s)}/calculate-settlement",
+          path: "partner/v2/loans/#{URI.encode_uri_component(params[:loan_id].to_s)}/calculate-settlement",
           body: body,
           request_options: request_options
         )
@@ -334,7 +334,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/loans/bulk",
+          path: "partner/v2/loans/bulk",
           body: Voltaria::Loans::Types::BulkLoanCreatePayload.new(params).to_h,
           request_options: request_options
         )
@@ -369,7 +369,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/loans/bulk/#{URI.encode_uri_component(params[:task_id].to_s)}",
+          path: "partner/v2/loans/bulk/#{URI.encode_uri_component(params[:task_id].to_s)}",
           request_options: request_options
         )
         begin
@@ -408,7 +408,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/loans/#{URI.encode_uri_component(params[:loan_id].to_s)}/set-default",
+          path: "partner/v2/loans/#{URI.encode_uri_component(params[:loan_id].to_s)}/set-default",
           body: body,
           request_options: request_options
         )

@@ -16,6 +16,7 @@ module Voltaria
       field :data, -> { Internal::Types::Hash[String, Object] }, optional: true, nullable: false
       field :has_client_portal, -> { Internal::Types::Boolean }, optional: true, nullable: false
       field :onboarding_links_count, -> { Integer }, optional: true, nullable: false
+      field :sms_opted_out, -> { Internal::Types::Boolean }, optional: false, nullable: false
     end
   end
 end

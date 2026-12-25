@@ -10,7 +10,7 @@ module Voltaria
         @client = client
       end
 
-      # Retrieve all repayments made under your partner account. Supports filtering by client, loan, or installments.
+      # Retrieve all repayments made under your partner account.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -44,7 +44,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/repayments",
+          path: "partner/v2/repayments",
           query: query_params,
           request_options: request_options
         )
@@ -92,7 +92,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/repayments",
+          path: "partner/v2/repayments",
           query: query_params,
           body: body,
           request_options: request_options
@@ -127,7 +127,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/repayments/bulk",
+          path: "partner/v2/repayments/bulk",
           body: Voltaria::Repayments::Types::BulkRepaymentCreatePayload.new(params).to_h,
           request_options: request_options
         )
@@ -162,7 +162,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/repayments/bulk/#{URI.encode_uri_component(params[:task_id].to_s)}",
+          path: "partner/v2/repayments/bulk/#{URI.encode_uri_component(params[:task_id].to_s)}",
           request_options: request_options
         )
         begin

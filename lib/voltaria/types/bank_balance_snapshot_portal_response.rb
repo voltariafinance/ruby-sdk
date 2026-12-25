@@ -2,7 +2,7 @@
 
 module Voltaria
   module Types
-    # A daily balance reading as partners see it.
+    # A daily balance as partners see it.
     class BankBalanceSnapshotPortalResponse < Internal::Types::Model
       field :id, -> { String }, optional: false, nullable: false
       field :account_id, -> { String }, optional: false, nullable: false

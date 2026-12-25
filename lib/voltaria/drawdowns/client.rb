@@ -38,7 +38,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/drawdowns",
+          path: "partner/v2/drawdowns",
           query: query_params,
           request_options: request_options
         )
@@ -72,7 +72,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/drawdowns",
+          path: "partner/v2/drawdowns",
           body: Voltaria::Drawdowns::Types::DrawdownCreatePayload.new(params).to_h,
           request_options: request_options
         )
@@ -119,7 +119,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/drawdowns/#{URI.encode_uri_component(params[:drawdown_id].to_s)}/checklists",
+          path: "partner/v2/drawdowns/#{URI.encode_uri_component(params[:drawdown_id].to_s)}/checklists",
           query: query_params,
           request_options: request_options
         )

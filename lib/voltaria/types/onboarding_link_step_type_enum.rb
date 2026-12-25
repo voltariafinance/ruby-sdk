@@ -7,6 +7,7 @@ module Voltaria
 
       ID_VERIFICATION = "id_verification"
       OPEN_BANKING = "open_banking"
+      REPAYMENTS = "repayments"
     end
   end
 end

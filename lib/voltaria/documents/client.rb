@@ -46,7 +46,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/documents",
+          path: "partner/v2/documents",
           query: query_params,
           request_options: request_options
         )
@@ -102,7 +102,7 @@ module Voltaria
         request = Voltaria::Internal::Multipart::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/documents",
+          path: "partner/v2/documents",
           body: body,
           request_options: request_options
         )
@@ -136,7 +136,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/documents/available-categories",
+          path: "partner/v2/documents/available-categories",
           request_options: request_options
         )
         begin
@@ -170,7 +170,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/documents/#{URI.encode_uri_component(params[:document_id].to_s)}",
+          path: "partner/v2/documents/#{URI.encode_uri_component(params[:document_id].to_s)}",
           request_options: request_options
         )
         begin
@@ -204,7 +204,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "DELETE",
-          path: "v2/documents/#{URI.encode_uri_component(params[:document_id].to_s)}",
+          path: "partner/v2/documents/#{URI.encode_uri_component(params[:document_id].to_s)}",
           request_options: request_options
         )
         begin

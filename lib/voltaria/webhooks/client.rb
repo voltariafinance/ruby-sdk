@@ -36,7 +36,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/webhooks/subscriptions",
+          path: "partner/v2/webhooks/subscriptions",
           query: query_params,
           request_options: request_options
         )
@@ -70,7 +70,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/webhooks/subscriptions",
+          path: "partner/v2/webhooks/subscriptions",
           body: Voltaria::Webhooks::Types::WebhookCreatePayload.new(params).to_h,
           request_options: request_options
         )
@@ -105,7 +105,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/webhooks/subscriptions/#{URI.encode_uri_component(params[:webhook_id].to_s)}",
+          path: "partner/v2/webhooks/subscriptions/#{URI.encode_uri_component(params[:webhook_id].to_s)}",
           request_options: request_options
         )
         begin
@@ -143,7 +143,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "PUT",
-          path: "v2/webhooks/subscriptions/#{URI.encode_uri_component(params[:webhook_id].to_s)}",
+          path: "partner/v2/webhooks/subscriptions/#{URI.encode_uri_component(params[:webhook_id].to_s)}",
           body: body,
           request_options: request_options
         )
@@ -178,7 +178,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "DELETE",
-          path: "v2/webhooks/subscriptions/#{URI.encode_uri_component(params[:webhook_id].to_s)}",
+          path: "partner/v2/webhooks/subscriptions/#{URI.encode_uri_component(params[:webhook_id].to_s)}",
           request_options: request_options
         )
         begin
@@ -219,7 +219,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/webhooks/logs",
+          path: "partner/v2/webhooks/logs",
           query: query_params,
           request_options: request_options
         )

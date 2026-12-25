@@ -49,7 +49,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/tasks",
+          path: "partner/v2/tasks",
           query: query_params,
           request_options: request_options
         )
@@ -83,7 +83,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/tasks",
+          path: "partner/v2/tasks",
           body: Voltaria::Tasks::Types::TaskPartnerCreatePayload.new(params).to_h,
           request_options: request_options
         )
@@ -118,7 +118,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/tasks/#{URI.encode_uri_component(params[:task_id].to_s)}",
+          path: "partner/v2/tasks/#{URI.encode_uri_component(params[:task_id].to_s)}",
           request_options: request_options
         )
         begin
@@ -157,7 +157,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "PATCH",
-          path: "v2/tasks/#{URI.encode_uri_component(params[:task_id].to_s)}/status",
+          path: "partner/v2/tasks/#{URI.encode_uri_component(params[:task_id].to_s)}/status",
           body: body,
           request_options: request_options
         )
@@ -202,7 +202,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/tasks/#{URI.encode_uri_component(params[:task_id].to_s)}/status-history",
+          path: "partner/v2/tasks/#{URI.encode_uri_component(params[:task_id].to_s)}/status-history",
           query: query_params,
           request_options: request_options
         )
@@ -249,7 +249,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/tasks/#{URI.encode_uri_component(params[:task_id].to_s)}/notes",
+          path: "partner/v2/tasks/#{URI.encode_uri_component(params[:task_id].to_s)}/notes",
           query: query_params,
           request_options: request_options
         )
@@ -289,7 +289,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/tasks/#{URI.encode_uri_component(params[:task_id].to_s)}/notes",
+          path: "partner/v2/tasks/#{URI.encode_uri_component(params[:task_id].to_s)}/notes",
           body: body,
           request_options: request_options
         )

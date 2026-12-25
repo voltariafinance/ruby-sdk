@@ -2102,7 +2102,7 @@ client.accounts.create_client_account(
   account_holder_name: "Acme Ltd",
   account_holder_type: "business",
   currency: "gbp",
-  sort_code: "40-47-84",
+  sort_code: "404784",
   account_number: "12345678"
 )
 ```
@@ -2159,7 +2159,7 @@ client.accounts.create_client_account(
 <dl>
 <dd>
 
-**sort_code:** `String` — Sort code (required for GBP).
+**sort_code:** `String` — Sort code (required for GBP): 6 digits; hyphens, spaces and dots are removed.
     
 </dd>
 </dl>
@@ -2167,7 +2167,7 @@ client.accounts.create_client_account(
 <dl>
 <dd>
 
-**account_number:** `String` — Account number (required for GBP and USD).
+**account_number:** `String` — Account number (required for GBP and USD). For GBP, hyphens, spaces and dots are removed when 8 digits remain.
     
 </dd>
 </dl>
@@ -2175,7 +2175,7 @@ client.accounts.create_client_account(
 <dl>
 <dd>
 
-**iban:** `String` — IBAN (required for EUR, CZK, PLN).
+**iban:** `String` — IBAN (required for EUR, CZK, PLN); saved without spaces, in upper case.
     
 </dd>
 </dl>
@@ -2965,7 +2965,7 @@ client.bank_connections.export_client_bank_transactions(client_id: "client_id")
 <dl>
 <dd>
 
-The daily balance readings of the client's accounts.
+The client's daily balances, worked out from transactions.
 </dd>
 </dl>
 </dd>
@@ -3729,585 +3729,6 @@ client.documents.delete_document(document_id: "document_id")
 <dd>
 
 **request_options:** `Voltaria::Documents::RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Investors
-<details><summary><code>client.investors.<a href="/lib/voltaria/investors/client.rb">investor_list_clients</a>() -> Voltaria::Types::PaginatedResponseClientInvestorResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve all clients with at least one loan funded by this investor.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```ruby
-client.investors.investor_list_clients
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**page:** `Integer` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**page_size:** `Integer` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**order_by:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**q:** `String` — Query string for filtering. Format: "field:operator:value;...". Supported fields: id, name, correlation_id, company_number, status. Supported operators: is, in, not_in, contains, not_contains, like, not_like, ilike, not_ilike, gt, gte, lt, lte, starts_with, ends_with, is_null, is_not_null.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `Voltaria::Investors::RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.investors.<a href="/lib/voltaria/investors/client.rb">investor_get_client</a>(client_id) -> Voltaria::Types::ClientInvestorResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve a specific client that has a loan funded by this investor.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```ruby
-client.investors.investor_get_client(client_id: "client_id")
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**client_id:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `Voltaria::Investors::RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.investors.<a href="/lib/voltaria/investors/client.rb">investor_list_loans</a>() -> Voltaria::Types::PaginatedResponseLoanInvestorResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve all loans funded by the current investor.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```ruby
-client.investors.investor_list_loans
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**page:** `Integer` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**page_size:** `Integer` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**client_id:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**order_by:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**q:** `String` — Query string for filtering. Format: "field:operator:value;...". Supported fields: id, partner_id, client_id, status, loan_date, currency, partner.name, client.name. Supported operators: is, in, not_in, contains, not_contains, like, not_like, ilike, not_ilike, gt, gte, lt, lte, starts_with, ends_with, is_null, is_not_null.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `Voltaria::Investors::RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.investors.<a href="/lib/voltaria/investors/client.rb">investor_get_loan</a>(loan_id) -> Voltaria::Types::LoanResponseWithInstallments</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve a specific loan funded by the current investor, with its installments.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```ruby
-client.investors.investor_get_loan(loan_id: "loan_id")
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**loan_id:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `Voltaria::Investors::RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.investors.<a href="/lib/voltaria/investors/client.rb">investor_list_installments</a>() -> Voltaria::Types::PaginatedResponseInstallmentResponseWithClientInfo</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve all installments for loans funded by the current investor.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```ruby
-client.investors.investor_list_installments
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**page:** `Integer` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**page_size:** `Integer` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**client_id:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**loan_id:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**order_by:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**q:** `String` — Query string for filtering. Format: "field:operator:value;...". Supported fields: id, client_id, loan_id, status, client.name, expected_repayment_at. Supported operators: is, in, not_in, contains, not_contains, like, not_like, ilike, not_ilike, gt, gte, lt, lte, starts_with, ends_with, is_null, is_not_null.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `Voltaria::Investors::RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.investors.<a href="/lib/voltaria/investors/client.rb">investor_get_installment</a>(installment_id) -> Voltaria::Types::InstallmentResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve a specific installment for a loan funded by the current investor.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```ruby
-client.investors.investor_get_installment(installment_id: "installment_id")
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**installment_id:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `Voltaria::Investors::RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.investors.<a href="/lib/voltaria/investors/client.rb">investor_list_repayments</a>() -> Voltaria::Types::PaginatedResponseRepaymentResponseWithClientInfo</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve all repayment logs for loans funded by the current investor.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```ruby
-client.investors.investor_list_repayments
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**client_id:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**loan_id:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**installment_id:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**page:** `Integer` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**page_size:** `Integer` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**order_by:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**q:** `String` — Query string for filtering. Format: "field:operator:value;...". Supported fields: id, client_id, loan_id, installment_id, created_at, client.name, client.correlation_id. Supported operators: is, in, not_in, contains, not_contains, like, not_like, ilike, not_ilike, gt, gte, lt, lte, starts_with, ends_with, is_null, is_not_null.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `Voltaria::Investors::RequestOptions` 
     
 </dd>
 </dl>
@@ -5992,7 +5413,7 @@ client.partners.list_partner_waterfalls
 <dl>
 <dd>
 
-Retrieve recoveries recorded against your loans. Supports filtering by client or loan.
+Retrieve recoveries recorded against your loans.
 </dd>
 </dl>
 </dd>
@@ -6702,7 +6123,7 @@ client.webhooks.list_webhook_logs
 <dl>
 <dd>
 
-Retrieve all repayments made under your partner account. Supports filtering by client, loan, or installments.
+Retrieve all repayments made under your partner account.
 </dd>
 </dl>
 </dd>
@@ -7747,7 +7168,7 @@ client.drawdowns.list_drawdowns
 <dl>
 <dd>
 
-**q:** `String` — Query string for filtering. Format: "field:operator:value;...". Supported fields: . Supported operators: is, in, not_in, contains, not_contains, like, not_like, ilike, not_ilike, gt, gte, lt, lte, starts_with, ends_with, is_null, is_not_null.
+**q:** `String` — Query string for filtering. Format: "field:operator:value;...". Supported fields: id, status, currency, amount, drawdown_date, created_at, updated_at. Supported operators: is, in, not_in, contains, not_contains, like, not_like, ilike, not_ilike, gt, gte, lt, lte, starts_with, ends_with, is_null, is_not_null.
     
 </dd>
 </dl>
@@ -8095,7 +7516,7 @@ client.onboarding_links.partner_create_client_onboarding_link(
 <dl>
 <dd>
 
-**steps:** `Internal::Types::Array[Voltaria::Types::OnboardingLinkStepTypeEnum]` — One or more steps to include on the link: `id_verification` and/or `open_banking`.
+**steps:** `Internal::Types::Array[Voltaria::Types::OnboardingLinkStepTypeEnum]` — One or more steps to include on the link: `id_verification`, `open_banking` and/or `repayments`.
     
 </dd>
 </dl>

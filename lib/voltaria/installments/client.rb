@@ -43,7 +43,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/installments",
+          path: "partner/v2/installments",
           query: query_params,
           request_options: request_options
         )
@@ -78,7 +78,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/installments",
+          path: "partner/v2/installments",
           body: Voltaria::Installments::Types::InstallmentCreatePayload.new(params).to_h,
           request_options: request_options
         )
@@ -127,7 +127,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/installments/payment-promises",
+          path: "partner/v2/installments/payment-promises",
           query: query_params,
           request_options: request_options
         )
@@ -162,7 +162,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/installments/payment-promises",
+          path: "partner/v2/installments/payment-promises",
           body: Voltaria::Installments::Types::PaymentPromiseCreatePayload.new(params).to_h,
           request_options: request_options
         )
@@ -197,7 +197,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/installments/#{URI.encode_uri_component(params[:installment_id].to_s)}",
+          path: "partner/v2/installments/#{URI.encode_uri_component(params[:installment_id].to_s)}",
           request_options: request_options
         )
         begin
@@ -237,7 +237,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "PUT",
-          path: "v2/installments/#{URI.encode_uri_component(params[:installment_id].to_s)}",
+          path: "partner/v2/installments/#{URI.encode_uri_component(params[:installment_id].to_s)}",
           body: body,
           request_options: request_options
         )
@@ -273,7 +273,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "DELETE",
-          path: "v2/installments/#{URI.encode_uri_component(params[:installment_id].to_s)}",
+          path: "partner/v2/installments/#{URI.encode_uri_component(params[:installment_id].to_s)}",
           request_options: request_options
         )
         begin

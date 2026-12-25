@@ -13,6 +13,9 @@ module Voltaria
       field :current_balance, -> { String }, optional: true, nullable: false
       field :available_balance, -> { String }, optional: true, nullable: false
       field :balance_updated_at, -> { String }, optional: true, nullable: false
+      field :sort_code, -> { String }, optional: true, nullable: false
+      field :account_number, -> { String }, optional: true, nullable: false
+      field :is_payout_account, -> { Internal::Types::Boolean }, optional: true, nullable: false
     end
   end
 end

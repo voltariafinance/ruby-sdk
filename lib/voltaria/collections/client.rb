@@ -38,7 +38,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/collection-actions",
+          path: "partner/v2/collection-actions",
           query: query_params,
           request_options: request_options
         )
@@ -95,7 +95,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/collection-actions/logs",
+          path: "partner/v2/collection-actions/logs",
           query: query_params,
           request_options: request_options
         )
@@ -134,7 +134,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "PATCH",
-          path: "v2/collection-actions/logs/#{URI.encode_uri_component(params[:log_id].to_s)}",
+          path: "partner/v2/collection-actions/logs/#{URI.encode_uri_component(params[:log_id].to_s)}",
           body: body,
           request_options: request_options
         )

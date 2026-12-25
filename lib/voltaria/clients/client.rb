@@ -38,7 +38,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients",
+          path: "partner/v2/clients",
           query: query_params,
           request_options: request_options
         )
@@ -73,7 +73,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/clients",
+          path: "partner/v2/clients",
           body: Voltaria::Clients::Types::ClientCreatePayload.new(params).to_h,
           request_options: request_options
         )
@@ -108,7 +108,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/clients/data",
+          path: "partner/v2/clients/data",
           body: Voltaria::Clients::Types::ClientDataCreatePayload.new(params).to_h,
           request_options: request_options
         )
@@ -156,7 +156,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/limit-requests",
+          path: "partner/v2/clients/limit-requests",
           query: query_params,
           request_options: request_options
         )
@@ -191,7 +191,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/clients/limit-requests",
+          path: "partner/v2/clients/limit-requests",
           body: Voltaria::Clients::Types::LimitRequestCreatePayload.new(params).to_h,
           request_options: request_options
         )
@@ -226,7 +226,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/limit-requests/#{URI.encode_uri_component(params[:request_id].to_s)}",
+          path: "partner/v2/clients/limit-requests/#{URI.encode_uri_component(params[:request_id].to_s)}",
           request_options: request_options
         )
         begin
@@ -267,7 +267,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/onboarding",
+          path: "partner/v2/clients/onboarding",
           query: query_params,
           request_options: request_options
         )
@@ -303,7 +303,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/clients/onboarding/#{URI.encode_uri_component(params[:client_id].to_s)}/approve",
+          path: "partner/v2/clients/onboarding/#{URI.encode_uri_component(params[:client_id].to_s)}/approve",
           request_options: request_options
         )
         begin
@@ -338,7 +338,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/clients/onboarding/#{URI.encode_uri_component(params[:client_id].to_s)}/reject",
+          path: "partner/v2/clients/onboarding/#{URI.encode_uri_component(params[:client_id].to_s)}/reject",
           request_options: request_options
         )
         begin
@@ -384,7 +384,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/users",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/users",
           query: query_params,
           request_options: request_options
         )
@@ -424,7 +424,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/users",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/users",
           body: body,
           request_options: request_options
         )
@@ -471,7 +471,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/waivers",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/waivers",
           query: query_params,
           request_options: request_options
         )
@@ -518,7 +518,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/limits",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/limits",
           query: query_params,
           request_options: request_options
         )
@@ -565,7 +565,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/counterparties",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/counterparties",
           query: query_params,
           request_options: request_options
         )
@@ -604,7 +604,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/counterparties",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/counterparties",
           body: body,
           request_options: request_options
         )
@@ -644,7 +644,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "PATCH",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/counterparties/#{URI.encode_uri_component(params[:counterparty_id].to_s)}",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/counterparties/#{URI.encode_uri_component(params[:counterparty_id].to_s)}",
           body: body,
           request_options: request_options
         )
@@ -679,7 +679,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}",
           request_options: request_options
         )
         begin
@@ -714,7 +714,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "DELETE",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}",
           request_options: request_options
         )
         begin
@@ -755,7 +755,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/checklist-summaries",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/checklist-summaries",
           query: query_params,
           request_options: request_options
         )
@@ -801,7 +801,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/client-counterparties",
+          path: "partner/v2/client-counterparties",
           query: query_params,
           request_options: request_options
         )

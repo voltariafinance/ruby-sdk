@@ -8,6 +8,7 @@ module Voltaria
       TRANSACTIONS = "transactions"
       BALANCE = "balance"
       ASSETS = "assets"
+      ACCOUNT_DETAILS = "account_details"
     end
   end
 end

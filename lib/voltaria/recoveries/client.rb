@@ -10,7 +10,7 @@ module Voltaria
         @client = client
       end
 
-      # Retrieve recoveries recorded against your loans. Supports filtering by client or loan.
+      # Retrieve recoveries recorded against your loans.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -42,7 +42,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/recoveries",
+          path: "partner/v2/recoveries",
           query: query_params,
           request_options: request_options
         )
@@ -76,7 +76,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/recoveries",
+          path: "partner/v2/recoveries",
           body: Voltaria::Recoveries::Types::RecoveryCreatePayload.new(params).to_h,
           request_options: request_options
         )

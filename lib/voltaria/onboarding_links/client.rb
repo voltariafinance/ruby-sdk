@@ -37,7 +37,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/onboarding-links",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/onboarding-links",
           query: query_params,
           request_options: request_options
         )
@@ -77,7 +77,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/onboarding-links",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/onboarding-links",
           body: body,
           request_options: request_options
         )
@@ -113,7 +113,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "GET",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/onboarding-links/#{URI.encode_uri_component(params[:link_id].to_s)}",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/onboarding-links/#{URI.encode_uri_component(params[:link_id].to_s)}",
           request_options: request_options
         )
         begin
@@ -148,7 +148,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/onboarding-links/#{URI.encode_uri_component(params[:link_id].to_s)}/cancel",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/onboarding-links/#{URI.encode_uri_component(params[:link_id].to_s)}/cancel",
           request_options: request_options
         )
         begin
@@ -183,7 +183,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/onboarding-links/#{URI.encode_uri_component(params[:link_id].to_s)}/remind",
+          path: "partner/v2/clients/#{URI.encode_uri_component(params[:client_id].to_s)}/onboarding-links/#{URI.encode_uri_component(params[:link_id].to_s)}/remind",
           request_options: request_options
         )
         begin

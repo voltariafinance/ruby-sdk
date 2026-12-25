@@ -31,7 +31,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "PUT",
-          path: "v2/sandbox/clients/#{URI.encode_uri_component(params[:client_id].to_s)}",
+          path: "partner/v2/sandbox/clients/#{URI.encode_uri_component(params[:client_id].to_s)}",
           body: body,
           request_options: request_options
         )
@@ -71,7 +71,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "PUT",
-          path: "v2/sandbox/loans/#{URI.encode_uri_component(params[:loan_id].to_s)}",
+          path: "partner/v2/sandbox/loans/#{URI.encode_uri_component(params[:loan_id].to_s)}",
           body: body,
           request_options: request_options
         )
@@ -105,7 +105,7 @@ module Voltaria
         request = Voltaria::Internal::JSON::Request.new(
           base_url: request_options[:base_url],
           method: "POST",
-          path: "v2/sandbox/webhooks/trigger",
+          path: "partner/v2/sandbox/webhooks/trigger",
           body: Voltaria::Sandbox::Types::WebhookTestSandbox.new(params).to_h,
           request_options: request_options
         )
